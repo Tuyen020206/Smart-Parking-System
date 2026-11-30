@@ -9,7 +9,7 @@ module tb_parking_top;
  reg [7:0] entry_mode=0;reg [63:0] exit_slot=0;
  reg [7:0] echo_async=0;wire [7:0] trigger;wire [23:0] led_rgb;
  reg [3:0] jam=0;wire [3:0] model_open,model_closed;wire [31:0] barrier_positions;
- wire [3:0] open_cmd,close_cmd,fault,passage_pending,safety_stop;wire [11:0] gate_states;wire [63:0] assigned_slots;
+ wire [3:0] open_cmd,close_cmd,fault,passage_pending,safety_stop,tailgate_warn;wire [11:0] gate_states;wire [63:0] assigned_slots;
  reg host_valid=0;wire host_ready;reg [63:0] host_id=0;reg [3:0] host_op=0;
  reg [15:0] host_slot=0,host_data=0,host_tag=0;integer host_seq=0;
  reg retire_valid=0;reg [7:0] retire_source=0;reg [23:0] retire_epoch=1;reg [31:0] retire_seq=0;wire retire_ok;
@@ -45,6 +45,7 @@ module tb_parking_top;
  .fault(fault),
  .passage_pending(passage_pending),
  .safety_stop(safety_stop),
+ .tailgate_warn(tailgate_warn),
  .gate_states(gate_states),
  .assigned_slots(assigned_slots),
  .host_valid(host_valid),

@@ -10,7 +10,7 @@ module parking_top #(
  input wire [GATES*2-1:0] entry_mode,input wire [GATES*16-1:0] exit_slot,
  input wire [SLOTS-1:0] echo_async,output wire [SLOTS-1:0] trigger,
  output wire [SLOTS*3-1:0] led_rgb,
- output wire [GATES-1:0] open_cmd,close_cmd,fault,passage_pending,safety_stop,
+ output wire [GATES-1:0] open_cmd,close_cmd,fault,passage_pending,safety_stop,tailgate_warn,
  output wire [GATES*3-1:0] gate_states,output wire [GATES*16-1:0] assigned_slots,
  input wire host_valid,output wire host_ready,input wire [63:0] host_id,
  input wire [3:0] host_op,input wire [15:0] host_slot,host_data,host_tag,
@@ -55,7 +55,7 @@ module parking_top #(
    .authorization_valid(rsp_valid&&rsp_source==g),.authorization_id(rsp_id),.authorization_op(rsp_op),
    .authorization_status(rsp_status),.authorization_slot(rsp_slot),.authorization_tag(rsp_tag),
    .open_cmd(open_cmd[g]),.close_cmd(close_cmd[g]),.fault(fault[g]),.state_debug(gate_states[g*3+:3]),
-   .assigned_slot(assigned_slots[g*16+:16]),.session_tag(),.passage_pending_debug(passage_pending[g]),.safety_stop_pulse(safety_stop[g]));
+   .assigned_slot(assigned_slots[g*16+:16]),.session_tag(),.passage_pending_debug(passage_pending[g]),.safety_stop_pulse(safety_stop[g]),.tailgate_warn(tailgate_warn[g]));
  end endgenerate
  wire [SLOTS-1:0] sensor_ready;
  generate for(g=0;g<SLOTS;g=g+1)begin: sensors

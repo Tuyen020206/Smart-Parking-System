@@ -18,7 +18,11 @@ def verify_gate(tools,args,results):
            ('G12_response_opcode',[('wrong_opcode',1,0,0,0)]),
            ('G13_stalled_auth_timeout',[('timeout_holds_request',5,0,0,0)]),
            ('G14_late_grant_cancel',[('late_grant_cancelled',0,0,0,0)]),
-           ('G15_motion_ack',[('motion_ack_wait',0,0,0,0)])]
+           ('G15_motion_ack',[('motion_ack_wait',0,0,0,0)]),
+           ('G16_cancel_closing_jam',[('cancel_jam_fault',5,0,0,0)]),
+           ('G17_slow_vehicle_wait_pass',[('slow_pass_ok',0,0,0,0)]),
+           ('G18_obstacle_retry_limit',[('obstacle_limit_fault',5,1,0,0)]),
+           ('G19_tailgate_warning',[('tailgate_detected',4,0,1,1)])]
     for index,(name,marks) in enumerate(cases,1):
         if not selected(args,name):continue
         if binary is None:binary=tools.compile('tb_gate','gate')
@@ -26,7 +30,7 @@ def verify_gate(tools,args,results):
         exp=[dict(zip(['milestone','state','open','close','pending'],row)) for row in [('recovered',0,0,0,0)]+marks]
         write_csv(directory/'expected.csv',exp)
         plus=dict(CASE=index,OUTPUT=directory/'actual.csv',MARKS=directory/'milestones.csv')
-        if index in (4,11,13,14,15):plus['WAVE']=args.out/'vcd'/f'{name}.vcd'
+        if index in (4,11,13,14,15,16,17,18,19):plus['WAVE']=args.out/'vcd'/f'{name}.vcd'
         log=tools.simulate(binary,name,plus)
         actual=[{k:v if k=='milestone' else int(v) for k,v in row.items()} for row in csv.DictReader((directory/'milestones.csv').open())]
         assert actual==exp,(name,actual,exp)
