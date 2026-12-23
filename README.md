@@ -1,6 +1,6 @@
 # Smart Parking System — Verilog + Python
 
-Đồ án Kiến trúc Máy tính: thiết kế và kiểm chứng bộ điều khiển bãi đỗ xe thông minh ở mức RTL. Demo gồm **8 ô đỗ, 3 làn vào và 1 làn ra**.
+Đề tài môn Kiến trúc Máy tính: thiết kế và kiểm chứng bộ điều khiển bãi đỗ xe thông minh ở mức RTL. Demo gồm **8 ô đỗ, 3 làn vào và 1 làn ra**.
 
 Verilog điều khiển và lưu trạng thái. Python tạo kích thích, tính expected độc lập, gọi Icarus, đối chiếu actual và hiển thị kết quả. GUI là **phát lại dữ liệu RTL đã kiểm chứng**, chưa kết nối FPGA thật.
 
@@ -120,6 +120,5 @@ Nếu chưa thấy sự kiện, bấm đến cuối dữ liệu hoặc xem kho�
 - Source mismatch: chạy lại sau khi sửa mã; không sửa metadata để đổi kết quả.
 - Compile native trên môi trường Windows đã dùng có thể lỗi `0xC0000005`. `--compile-attempts N` chỉ retry mã này và ghi mọi lần thử; mặc định 1. Lỗi cú pháp/mô phỏng vẫn dừng. Nếu gặp đúng lỗi này có thể dùng `--compile-attempts 512`.
 
-Repository chỉ chứa mã nguồn, testbench, cấu hình và tài liệu kỹ thuật. Báo cáo, Word/PDF, slide, hình, kết quả sinh tự động, compiler và môi trường ảo được loại khỏi Git.
 
 Xem [giao thức](docs/protocol.md), [hướng dẫn bắt đầu](docs/START_HERE.md), [kiểm kê](docs/inventory.md) và [bảng đánh giá](docs/review_matrix.md).
